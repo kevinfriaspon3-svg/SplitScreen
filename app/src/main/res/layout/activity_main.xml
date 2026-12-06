@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <!-- Encabezado Táctil de Categoría / Subcategoría -->
+    <TextView
+        android:id="@+id/tvCategoryHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Categoría Principal - Any% ▼"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="?android:attr/textColorSecondary"
+        android:background="?attr/selectableItemBackground"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Cronómetro Principal -->
+    <TextView
+        android:id="@+id/tvMainTimer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="00:00.00"
+        android:textSize="56sp"
+        android:textStyle="bold"
+        android:textColor="?android:attr/textColorPrimary"
+        android:layout_marginTop="2dp"
+        app:layout_constraintTop_toBottomOf="@id/tvCategoryHeader"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Botón de Micrófono (Clap Detection) -->
+    <ToggleButton
+        android:id="@+id/btnMicToggle"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:textOff="🎙️ Mic: OFF"
+        android:textOn="🎙️ Mic: ON"
+        android:textSize="12sp"
+        app:layout_constraintTop_toTopOf="@id/tvMainTimer"
+        app:layout_constraintBottom_toBottomOf="@id/tvMainTimer"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Lista de Splits -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvSplits"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintTop_toBottomOf="@id/tvMainTimer"
+        app:layout_constraintBottom_toTopOf="@id/btnAddSplit"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:listitem="@layout/item_split" />
+
+    <!-- Botón + (Agregar Split) -->
+    <Button
+        android:id="@+id/btnAddSplit"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:text="+"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        android:backgroundTint="#2196F3"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintTop_toBottomOf="@id/rvSplits"
+        app:layout_constraintBottom_toTopOf="@id/layoutMiddleControls"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Fila de Reset, Pausa y Deshacer -->
+    <LinearLayout
+        android:id="@+id/layoutMiddleControls"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintTop_toBottomOf="@id/btnAddSplit"
+        app:layout_constraintBottom_toTopOf="@id/btnSavePB"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button
+            android:id="@+id/btnReset"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:text="Reset"
+            android:textSize="14sp"
+            android:textColor="@android:color/black"
+            android:backgroundTint="#FFC107" />
+
+        <Button
+            android:id="@+id/btnPause"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:text="⏸"
+            android:textSize="18sp"
+            android:textColor="@android:color/black"
+            android:backgroundTint="#CFD8DC" />
+
+        <Button
+            android:id="@+id/btnUndo"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:text="Deshacer"
+            android:textSize="14sp"
+            android:textColor="@android:color/black"
+            android:backgroundTint="#FFC107" />
+    </LinearLayout>
+
+    <!-- Botón Guardar Marca (PB) -->
+    <Button
+        android:id="@+id/btnSavePB"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:text="⭐ Guardar marca"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/black"
+        android:backgroundTint="#FFD54F"
+        android:visibility="gone"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintTop_toBottomOf="@id/layoutMiddleControls"
+        app:layout_constraintBottom_toTopOf="@id/btnSplit"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Botón Start / Split -->
+    <Button
+        android:id="@+id/btnSplit"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:text="Start"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        android:backgroundTint="#4CAF50"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintTop_toBottomOf="@id/btnSavePB"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
